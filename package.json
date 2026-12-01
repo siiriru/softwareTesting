@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no tests  yet \" && exit 1"
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-chain": "^1.1.6",
+    "jest-extended": "^7.0.0"
+  },
+  "jest": {
+  "setupFilesAfterEnv": ["./testSetup.js", "jest-chain"] 
   }
 }
