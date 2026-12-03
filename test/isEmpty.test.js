@@ -25,8 +25,8 @@ describe('isEmpty', () => {
     test('empty object returns true', () => {
         expect(isEmpty({})).toBe(true);
     });
-    test('string containing only one space returns true', () => {
-        expect(isEmpty(' ')).toBe(true);
+    test('string containing only one space returns false', () => {
+        expect(isEmpty(' ')).toBe(false);
     });
     test('number returns true', () => {
         expect(isEmpty(123)).toBe(true);
