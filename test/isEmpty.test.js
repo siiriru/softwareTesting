@@ -17,7 +17,7 @@ describe('isEmpty', () => {
         expect(isEmpty({ 'a': 1 })).toBe(false);
     });
     test('object with multiple properties returns false', () => {
-        expect(isEmpty({ a: 1, b: 2 })).toBe(true);
+        expect(isEmpty({ a: 1, b: 2 })).toBe(false);
     });
     test('empty string returns true', () => {
         expect(isEmpty('')).toBe(true);
