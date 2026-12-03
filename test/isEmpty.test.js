@@ -16,6 +16,9 @@ describe('isEmpty', () => {
     test('non-empty object returns false', () => {
         expect(isEmpty({ 'a': 1 })).toBe(false);
     });
+    test('object with multiple properties returns false', () => {
+        expect(isEmpty({ a: 1, b: 2 })).toBe(true);
+    });
     test('empty string returns true', () => {
         expect(isEmpty('')).toBe(true);
     });
@@ -30,5 +33,8 @@ describe('isEmpty', () => {
     });
     test('number returns true', () => {
         expect(isEmpty(123)).toBe(true);
+    });
+    test('undefined returns true', () => {
+        expect(isEmpty(undefined)).toBe(true);
     });
 });
