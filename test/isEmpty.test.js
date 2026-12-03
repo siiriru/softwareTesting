@@ -37,4 +37,19 @@ describe('isEmpty', () => {
     test('undefined returns true', () => {
         expect(isEmpty(undefined)).toBe(true);
     });
+    test('prototype object returns true when empty', () => {
+        expect(isEmpty(Object.prototype)).toBe(true);
+    });
+    test('empty Map returns true', () => {
+        expect(isEmpty(new Map())).toBe(true);
+    });
+    test('non-empty Map returns false', () => {
+        expect(isEmpty(new Map([['a', 1]]) )).toBe(false);
+    });
+    test('empty Set returns true', () => {
+        expect(isEmpty(new Set())).toBe(true);
+    });
+    test('non-empty Set returns false', () => {
+        expect(isEmpty(new Set([1]))).toBe(false);
+    });
 });
