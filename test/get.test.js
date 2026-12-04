@@ -1,78 +1,54 @@
+
 import get from '../assignment/src/get.js';
 
-describe('get — AI-assisted unit tests', () => {
-    test('returns the value of an existing property', () => {
-        const product = { name: 'Laptop', price: 500 };
+describe('get', () => {
 
-        expect(get(product, 'name')).toBe('Laptop');
+    test('gets a simple property from an object', () => {
+        const object = { a: 5 };
+        expect(get(object, 'a')).toBe(5);
     });
 
-    test('returns a nested value using a string path', () => {
-        const product = {
-            details: {
-                category: 'electronics'
-            }
-        };
-
-        expect(get(product, 'details.category'))
-            .toBe('electronics');
+    test('gets a nested property using dot notation', () => {
+        const object = { a: { b: { c: 10 } } };
+        expect(get(object, 'a.b.c')).toBe(10);
     });
 
-    test('returns a nested value using an array path', () => {
-        const product = {
-            details: {
-                category: 'electronics'
-            }
-        };
-
-        expect(get(product, ['details', 'category']))
-            .toBe('electronics');
+    test('gets a nested property using bracket notation', () => {
+        const object = { a: [{ b: { c: 3 } }] };
+        expect(get(object, 'a[0].b.c')).toBe(3);
     });
 
-    test('returns a value from an item in a nested array', () => {
-        const cart = {
-            items: [
-                { name: 'Book', price: 15 }
-            ]
-        };
-
-        expect(get(cart, 'items[0].price')).toBe(15);
+    test('gets a nested property using an array path', () => {
+        const object = { a: [{ b: { c: 3 } }] };
+        expect(get(object, ['a', '0', 'b', 'c'])).toBe(3);
     });
 
-    test('returns undefined when the property is missing', () => {
-        const product = { name: 'Laptop' };
-
-        expect(get(product, 'price')).toBeUndefined();
+    test('returns undefined when the property does not exist', () => {
+        const object = { a: 5 };
+        expect(get(object, 'b')).toBeUndefined();
     });
 
-    test('returns the default value when the property is missing', () => {
-        const product = { name: 'Laptop' };
-
-        expect(get(product, 'price', 0)).toBe(0);
+    test('returns default value when the property does not exist', () => {
+        const object = { a: 5 };
+        expect(get(object, 'b', 'default')).toBe('default');
     });
 
-    test('returns the default value for an undefined property', () => {
-        const product = { price: undefined };
-
-        expect(get(product, 'price', 25)).toBe(25);
+    test('returns the actual value when the property exists', () => {
+        const object = { a: 0 };
+        expect(get(object, 'a', 10)).toBe(0);
     });
 
-    test('preserves zero instead of returning the default value', () => {
-        const product = { price: 0 };
-
-        expect(get(product, 'price', 25)).toBe(0);
+    test('returns null when the property value is null', () => {
+        const object = { a: null };
+        expect(get(object, 'a', 'default')).toBeNull();
     });
 
-    test('preserves false instead of returning the default value', () => {
-        const product = { available: false };
-
-        expect(get(product, 'available', true)).toBe(false);
+    test('returns default value when the object is null', () => {
+        expect(get(null, 'a', 'default')).toBe('default');
     });
 
-    test('preserves null instead of returning the default value', () => {
-        const product = { description: null };
-
-        expect(get(product, 'description', 'Not available'))
-            .toBeNull();
+    test('returns default value when the object is undefined', () => {
+        expect(get(undefined, 'a', 'default')).toBe('default');
     });
+
 });
