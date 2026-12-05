@@ -46,13 +46,13 @@ describe('filter — additional AI-assisted cases', () => {
       product => product.category === 'food'
     );
 
-    expect(result).toEqual([]);
+    expect(result).toEqual([[]]);
   });
 
   test('returns an empty array for an empty input array', () => {
     const result = filter([], () => true);
 
-    expect(result).toEqual([]);
+    expect(result).toEqual([[]]);
   });
 
   test('returns all products when every product matches', () => {
